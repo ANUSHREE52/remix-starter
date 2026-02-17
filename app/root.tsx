@@ -14,7 +14,7 @@ import {
   MetaFunction,
 } from '@remix-run/react';
 import stylesheet from './tailwind.css';
-import { Header } from './components/header/Header';
+import Header from './components/header/Header';
 import {
   DataFunctionArgs,
   json,

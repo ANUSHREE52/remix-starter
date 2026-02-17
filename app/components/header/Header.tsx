@@ -1,99 +1,69 @@
-import { Link, useLoaderData } from '@remix-run/react';
+import { Link } from '@remix-run/react';
 import { ShoppingBagIcon } from '@heroicons/react/24/outline';
-import { SearchBar } from '~/components/header/SearchBar';
-import { useRootLoader } from '~/utils/use-root-loader';
-import { UserIcon } from '@heroicons/react/24/solid';
-import { useScrollingUp } from '~/utils/use-scrolling-up';
-import { classNames } from '~/utils/class-names';
-import { useTranslation } from 'react-i18next';
+import { SearchBar } from './SearchBar';
 
-export function Header({
-  onCartIconClick,
-  cartQuantity,
-}: {
+type HeaderProps = {
   onCartIconClick: () => void;
   cartQuantity: number;
-}) {
-  const data = useRootLoader();
-  const isSignedIn = !!data.activeCustomer.activeCustomer?.id;
-  const isScrollingUp = useScrollingUp();
-  const { t } = useTranslation();
+};
 
+export default function Header({ onCartIconClick, cartQuantity }: HeaderProps) {
   return (
-    <header
-      className={classNames(
-        isScrollingUp ? 'sticky top-0 z-10 animate-dropIn' : '',
-        'bg-gradient-to-r from-zinc-700 to-gray-900 shadow-lg transform shadow-xl',
-      )}
-    >
-      <div className="bg-zinc-100 text-gray-600 shadow-inner text-center text-sm py-2 px-2 xl:px-0">
-        <div className="max-w-6xl mx-2 md:mx-auto flex items-center justify-between">
-          <div>
-            <p className="hidden sm:block">
-              {t('vendure.exclusive')}{' '}
-              <a
-                href="https://github.com/vendure-ecommerce/storefront-remix-starter"
-                target="_blank"
-                className="underline"
-              >
-                {t('vendure.repoLinkLabel')}
-              </a>
-            </p>
-          </div>
-          <div>
-            <Link
-              to={isSignedIn ? '/account' : '/sign-in'}
-              className="flex space-x-1"
-            >
-              <UserIcon className="w-4 h-4"></UserIcon>
-              <span>
-                {isSignedIn ? t('account.myAccount') : t('account.signIn')}
-              </span>
-            </Link>
-          </div>
-        </div>
-      </div>
-      <div className="max-w-6xl mx-auto p-4 flex items-center space-x-4">
-        <h1 className="text-white w-10">
-          <Link to="/">
-            <img
-              src="/cube-logo-small.webp"
-              width={40}
-              height={31}
-              alt={t('commmon.logoAlt')}
-            />
+    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/40">
+      <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+
+        {/* Logo */}
+        <Link to="/" className="flex items-center">
+  <div className="h-14 w-14 rounded-full overflow-hidden bg-white/10 backdrop-blur-md flex items-center justify-center shadow-md">
+    <img
+       src="/logo.webp"
+      alt="Japam Logo"
+      className="h-10 w-10 object-contain"
+    />
+  </div>
+</Link>
+
+
+        {/* Navigation */}
+        <nav className="hidden md:flex items-center space-x-10 text-white text-sm tracking-wide">
+          <Link to="/" className="hover:text-[#C6A75E] transition duration-300">
+            Rudraksha
           </Link>
-        </h1>
-        <div className="flex space-x-4 hidden sm:block">
-          {data.collections.map((collection) => (
-            <Link
-              className="text-sm md:text-base text-gray-200 hover:text-white"
-              to={'/collections/' + collection.slug}
-              prefetch="intent"
-              key={collection.id}
-            >
-              {collection.name}
-            </Link>
-          ))}
-        </div>
-        <div className="flex-1 md:pr-8">
-          <SearchBar></SearchBar>
-        </div>
-        <div className="">
+          <Link to="/" className="hover:text-[#C6A75E] transition duration-300">
+            Chakra Jewelry
+          </Link>
+          <Link to="/" className="hover:text-[#C6A75E] transition duration-300">
+            Meditation
+          </Link>
+          <Link to="/" className="hover:text-[#C6A75E] transition duration-300">
+            Shop
+          </Link>
+          <Link to="/" className="hover:text-[#C6A75E] transition duration-300">
+            About
+          </Link>
+        </nav>
+
+        {/* Right Side */}
+        <div className="flex items-center space-x-6">
+
+          {/* Search */}
+          <div className="hidden md:block w-56">
+            <SearchBar />
+          </div>
+
+          {/* Cart */}
           <button
-            className="relative w-9 h-9 bg-white bg-opacity-20 rounded text-white p-1"
             onClick={onCartIconClick}
-            aria-label="Open cart tray"
+            className="relative text-white hover:text-[#C6A75E] transition duration-300"
           >
-            <ShoppingBagIcon></ShoppingBagIcon>
-            {cartQuantity ? (
-              <div className="absolute rounded-full -top-2 -right-2 bg-primary-600 min-w-6 min-h-6 flex items-center justify-center text-xs p-1">
+            <ShoppingBagIcon className="w-6 h-6" />
+            {cartQuantity > 0 && (
+              <span className="absolute -top-2 -right-2 bg-[#C6A75E] text-black text-xs px-2 py-0.5 rounded-full">
                 {cartQuantity}
-              </div>
-            ) : (
-              ''
+              </span>
             )}
           </button>
+
         </div>
       </div>
     </header>
