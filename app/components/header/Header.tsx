@@ -1,5 +1,6 @@
 import { Link } from '@remix-run/react';
-import { ShoppingBagIcon, SearchIcon } from '@heroicons/react/24/outline';
+import { ShoppingBagIcon } from '@heroicons/react/24/outline';
+import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
 import { SearchBar } from './SearchBar';
 
@@ -74,7 +75,7 @@ export default function Header({ onCartIconClick, cartQuantity }: HeaderProps) {
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               className="text-gray-700 hover:text-[#8B6B3E] transition duration-300"
             >
-              <SearchIcon className="w-6 h-6" />
+              <MagnifyingGlassIcon className="w-6 h-6" />
             </button>
 
             {/* Cart */}
